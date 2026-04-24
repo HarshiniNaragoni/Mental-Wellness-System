@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h1>🌿 MindEase AI</h1>
+
+<h2>How are you feeling right now?</h2>
+
+<p>
+Tell me how today feels, and I’ll support you in the best way I can 💙
+</p>
+
+<form action="/mood" method="POST">
+
+    <button type="submit" name="mood" value="happy">
+        😊 Happy
+    </button>
+
+    <button type="submit" name="mood" value="sad">
+        😔 Sad
+    </button>
+
+    <button type="submit" name="mood" value="stressed">
+        😣 Stressed
+    </button>
+
+    <button type="submit" name="mood" value="calm">
+        😌 Calm
+    </button>
+
+</form>
+
+<br>
+
+<a href="/">Start Again</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h1>🌿 MindEase AI</h1>
+
+<h2>🧘 Breathing Exercise</h2>
+
+<p>
+Follow the circle slowly.<br>
+Breathe in as it grows 🌿<br>
+Breathe out as it shrinks 💙
+</p>
+
+<div class="breath-circle"></div>
+
+<p id="breathText">Inhale...</p>
+
+<br>
+
+<a href="javascript:history.back()">
+    <button>⬅ Back</button>
+</a>
+
+<a href="/">
+    <button>🏠 Home</button>
+</a>
+
+</div>
+
+<style>
+.breath-circle{
+    width:120px;
+    height:120px;
+    margin:20px auto;
+    border-radius:50%;
+    background:rgba(255,255,255,0.8);
+    box-shadow:0 0 30px rgba(255,255,255,0.45);
+    animation:breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.5);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+</style>
+
+<script>
+setInterval(() => {
+    const text = document.getElementById("breathText");
+
+    text.innerText = "Inhale...";
+    setTimeout(() => {
+        text.innerText = "Exhale...";
+    }, 3000);
+
+}, 6000);
+</script>
+
+{% endblock %}

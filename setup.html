@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h1>🌿 MindEase AI</h1>
+
+<div id="step1">
+    <h2>Hello 👋</h2>
+    <p>
+        I’d like to understand what helps you feel better,
+        so I can support you in a personal way.
+    </p>
+
+    <button onclick="nextStep(2)">Continue</button>
+</div>
+
+<div id="step2" style="display:none;">
+    <h2>What usually comforts you?</h2>
+
+    <button onclick="selectValue('interest','nature')">🌄 Nature</button>
+    <button onclick="selectValue('interest','music')">🎵 Music</button>
+    <button onclick="selectValue('interest','quotes')">💬 Quotes</button>
+</div>
+
+<div id="step3" style="display:none;">
+    <h2>How do you prefer support?</h2>
+
+    <button onclick="selectValue('relax','watching')">👀 Watching</button>
+    <button onclick="selectValue('relax','listening')">🎧 Listening</button>
+    <button onclick="selectValue('relax','reading')">📖 Reading</button>
+</div>
+
+<div id="step4" style="display:none;">
+    <h2>What do you need most on hard days?</h2>
+
+    <button onclick="selectValue('need','calm')">🧘 Calm</button>
+    <button onclick="selectValue('need','motivation')">⚡ Motivation</button>
+    <button onclick="selectValue('need','distraction')">🌟 Distraction</button>
+</div>
+
+<div id="step5" style="display:none;">
+    <h2>Got it 💙</h2>
+    <p>I’ll keep that in mind while helping you.</p>
+
+    <form action="/setup" method="POST">
+        <input type="hidden" name="interest" id="interest">
+        <input type="hidden" name="relax" id="relax">
+        <input type="hidden" name="need" id="need">
+
+        <button type="submit">Continue</button>
+    </form>
+</div>
+
+</div>
+
+<script>
+let step = 1;
+
+function nextStep(num){
+    document.getElementById("step"+step).style.display="none";
+    document.getElementById("step"+num).style.display="block";
+    step = num;
+}
+
+function selectValue(key,value){
+    document.getElementById(key).value = value;
+    nextStep(step+1);
+}
+</script>
+
+{% endblock %}

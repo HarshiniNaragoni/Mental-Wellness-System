@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.result-layout{
+    width:95%;
+    height:86vh;
+    display:flex;
+    gap:22px;
+    align-items:stretch;
+}
+
+/* LEFT */
+.left-panel{
+    flex:2.2;
+    height:100%;
+    padding:20px !important;
+    overflow:hidden;
+}
+
+/* RIGHT */
+.right-panel{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:18px;
+}
+
+/* tool cards */
+.tool-box{
+    padding:16px;
+    border-radius:24px;
+    background:rgba(255,255,255,0.14);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+/* BIGGER image */
+.result-img{
+    width:100%;
+    max-height:48vh;
+    object-fit:cover;
+    border-radius:22px;
+    margin-top:14px;
+}
+
+/* text */
+.left-panel h1{
+    margin:0;
+    font-size:18px;
+}
+
+.left-panel h2{
+    margin:6px 0 10px 0;
+    font-size:26px;
+}
+
+.left-panel p{
+    margin:0 0 10px 0;
+    line-height:1.45;
+    font-size:15px;
+}
+
+/* responsive */
+@media(max-width:900px){
+    .result-layout{
+        flex-direction:column;
+        height:auto;
+    }
+
+    .left-panel,
+    .right-panel{
+        height:auto;
+    }
+
+    .result-img{
+        max-height:300px;
+    }
+}
+</style>
+
+<div class="result-layout">
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel card">
+
+        <h1>🌿 MindEase AI</h1>
+
+        <h2>For You Right Now 💙</h2>
+
+        <p style="white-space: pre-line;">
+{{ message }}
+        </p>
+
+        {% if image %}
+            <img src="{{ image }}" class="result-img">
+        {% endif %}
+         {% if music_link %}
+
+<div style="margin-top:18px;">
+
+<h3>🎵 Music For You</h3>
+
+{% if music_link == "sad" %}
+
+<a href="https://www.youtube.com/results?search_query=healing+piano+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">💙 Healing Piano</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=hopeful+instrumental+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">🌅 Hopeful Music</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=soft+instrumental+music" target="_blank">
+<button style="width:100%;">✨ Soft Instrumental</button>
+</a>
+
+{% elif music_link == "happy" %}
+
+<a href="https://www.youtube.com/results?search_query=happy+lofi+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">🎉 Happy Lofi</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=feel+good+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">🌞 Feel Good Mix</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=positive+beats" target="_blank">
+<button style="width:100%;">💃 Positive Beats</button>
+</a>
+
+{% elif music_link == "calm" %}
+
+<a href="https://www.youtube.com/results?search_query=calm+ambient+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">🌙 Ambient Music</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=rain+sounds+relaxing" target="_blank">
+<button style="width:100%; margin-bottom:10px;">🌿 Rain Sounds</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=chill+piano+music" target="_blank">
+<button style="width:100%;">🎧 Chill Piano</button>
+</a>
+
+{% else %}
+
+<a href="https://www.youtube.com/results?search_query=stress+relief+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">🎧 Stress Relief</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=calm+piano+music" target="_blank">
+<button style="width:100%; margin-bottom:10px;">💙 Calm Piano</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=nature+sounds+relaxing" target="_blank">
+<button style="width:100%;">🌿 Nature Sounds</button>
+</a>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+        
+
+        <div class="line">
+            <hr>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+
+        <div class="tool-box">
+            <h3>🌿 More Support</h3>
+            <p>Try these tools anytime.</p>
+        </div>
+
+        <div class="tool-box">
+            <a href="/breathing">
+                <button style="width:100%;">🧘 Breathing Exercise</button>
+            </a>
+        </div>
+
+        <div class="tool-box">
+            <a href="/bubble-game">
+                <button style="width:100%;">🫧 Bubble Game</button>
+            </a>
+        </div>
+
+        <div class="tool-box">
+            <a href="/assessment">
+                <button style="width:100%;">📋 Wellness Check-In</button>
+            </a>
+        </div>
+
+        <div class="tool-box">
+            <a href="/">
+                <button style="width:100%;">🏠 Start Again</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

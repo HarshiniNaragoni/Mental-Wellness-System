@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card" style="width:430px; text-align:center;">
+
+    <h1>🌿 MindEase AI</h1>
+
+    <h2>Welcome 💙</h2>
+
+    <p>
+        A gentle space made to understand your mood,
+        support your emotions, and help you feel better.
+    </p>
+
+    <form action="/welcome" method="POST">
+
+        <input 
+            type="text"
+            name="username"
+            placeholder="Enter your name"
+            required
+            style="
+                width:90%;
+                padding:14px;
+                border:none;
+                border-radius:16px;
+                margin:14px 0;
+                font-size:16px;
+                outline:none;
+            "
+        >
+
+        <button type="submit" style="width:100%;">
+            Continue ✨
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
